@@ -16,15 +16,15 @@ jobs:
           ndk-version: r26d
       - uses: actions/cache@v4
         with:
-          path: ~/.cargo/bin/qpm
+          path: ~/.cargo/bin/qpm2
           key: qpm-rust-v1
       - name: Install QPM
-        run: which qpm || cargo install --git https://github.com/QuestPackageManager/QPM.CLI
-      - run: qpm restore
+        run: which qpm2 || cargo install --git https://github.com/QuestPackageManager/QPM.CLI
+      - run: qpm2 restore
       - run: |
           cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=${{ steps.setup-ndk.outputs.ndk-path }}/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-29 -DCMAKE_BUILD_TYPE=RelWithDebInfo
           cmake --build build
-      - run: qpm qmod zip
+      - run: qpm2 qmod zip
       - uses: actions/upload-artifact@v4
         with:
           name: T3R4M1ZU-Core-qmod
