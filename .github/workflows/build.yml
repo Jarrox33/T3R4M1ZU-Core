@@ -17,9 +17,9 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cargo/bin/qpm
-          key: qpm-cli-v1
+          key: qpm-cli-v2
       - name: Install QPM
-        run: which qpm || cargo install --git https://github.com
+        run: which qpm || cargo install qpm
       - run: qpm restore
       - run: |
           cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=${{ steps.setup-ndk.outputs.ndk-path }}/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-29 -DCMAKE_BUILD_TYPE=RelWithDebInfo
