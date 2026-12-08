@@ -1,0 +1,14 @@
+{
+  "_QPVersion": "0.1.1",
+  "name": "${mod_name}",
+  "id": "${mod_id}",
+  "author": "Jarrox33",
+  "version": "${version}",
+  "packageId": "com.beatgames.beatsaber",
+  "packageVersion": "1.40.8",
+  "description": "T3R4M1ZU Core - Custom UI, Shaders & Gameplay Mechanics",
+  "dependencies": [],
+  "modFiles": ["${binary}"],
+  "libraryFiles": [],
+  "fileCopies": []
+}
